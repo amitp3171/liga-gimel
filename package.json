@@ -1,0 +1,31 @@
+{
+  "name": "liga-gimel",
+  "private": true,
+  "description": "Private soccer prediction league",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build:shared": "pnpm --filter @liga-gimel/shared build",
+    "dev": "pnpm build:shared && pnpm --recursive --parallel --stream dev",
+    "lint": "pnpm build:shared && eslint . --max-warnings 0",
+    "typecheck": "pnpm build:shared && tsc -p tsconfig.json && pnpm --recursive typecheck",
+    "test": "pnpm build:shared && pnpm --recursive test",
+    "build": "pnpm --recursive build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.8",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0"
+  }
+}
