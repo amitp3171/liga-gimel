@@ -142,23 +142,23 @@ By day 14 Liga Gimel runs at a public HTTPS address, you and at least 5 friends 
 
 **Day 1 — Repo and tooling**
 
-- [ ] pnpm monorepo: apps/web, apps/api, packages/shared; TypeScript strict, ESLint, Prettier
-- [ ] docker-compose.yml with Postgres and Redis
-- [ ] GitHub repo (public), branch protection on main, issue board with this plan’s tasks
-- [ ] CLAUDE.md v1 and ADR-001 (monorepo + NestJS)
+- [x] pnpm monorepo: apps/web, apps/api, packages/shared; TypeScript strict, ESLint, Prettier
+- [x] docker-compose.yml with Postgres and Redis
+- [ ] GitHub repo (public), branch protection on main, issue board with this plan’s tasks (repo, protection and issues done; project board pending, #4)
+- [x] CLAUDE.md v1 and ADR-001 (monorepo + NestJS)
 
 **Day 2 — API skeleton**
 
-- [ ] NestJS app with a config module that validates env with zod
-- [ ] Prisma schema for the nine tables, first migration, seed script
-- [ ] /health endpoint (DB + Redis), pino logger with request IDs, global exception filter
+- [x] NestJS app with a config module that validates env with zod
+- [x] Prisma schema for the nine tables, first migration, seed script
+- [x] /health endpoint (DB + Redis), pino logger with request IDs, global exception filter
 
 **Day 3 — CI/CD and first deploy**
 
-- [ ] GitHub Actions: lint, typecheck, test, build on every PR
-- [ ] Multi-stage Dockerfiles; images pushed to GitHub Container Registry
-- [ ] EC2 instance with Docker Compose and Caddy; deploy on merge to main
-- [ ] AWS billing alarm; a “hello” page live on HTTPS
+- [x] GitHub Actions: lint, typecheck, test, build on every PR
+- [ ] Multi-stage Dockerfiles; images pushed to GitHub Container Registry (deferred: working locally for now)
+- [ ] EC2 instance with Docker Compose and Caddy; deploy on merge to main (deferred)
+- [ ] AWS billing alarm; a “hello” page live on HTTPS (deferred)
 
 **Day 4 — Auth**
 
