@@ -24,3 +24,6 @@ pnpm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# generated code
+apps/api/src/generated/

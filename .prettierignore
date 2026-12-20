@@ -4,3 +4,4 @@ coverage
 pnpm-lock.yaml
 docs/Soccer prediction league - project plan.md
 docs/ai-log.md
+apps/api/src/generated

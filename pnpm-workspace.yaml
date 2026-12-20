@@ -1,3 +1,14 @@
 packages:
   - apps/*
   - packages/*
+
+# Install scripts pnpm may run (all others are blocked).
+# prisma: version check; @prisma/engines: downloads the migration engine; esbuild: platform binary for tsx.
+onlyBuiltDependencies:
+  - '@prisma/engines'
+  - esbuild
+  - prisma
+
+# Jest's optional file watcher; only needed for watch mode, which we don't use.
+ignoredBuiltDependencies:
+  - '@parcel/watcher'
