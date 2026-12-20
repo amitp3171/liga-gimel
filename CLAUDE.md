@@ -4,7 +4,7 @@ Liga Gimel is a private soccer prediction league. Friends predict match scores b
 
 - Full plan, day-by-day tasks and milestones: `docs/PLAN.md`
 - Architecture decisions: `docs/adr/`
-- Current status: **Day 2** in progress: config module, Prisma schema + first migration + seed, /health, pino request IDs and exception filter done (branch feat/day-2-api-skeleton). Project board (issue #4) still pending. Update this line as days complete.
+- Current status: **Day 2** done (PR #40); **Day 3** (CI/CD and first deploy) is next. Project board (issue #4) still pending. Update this line as days complete.
 
 ## How to work with me
 
@@ -14,6 +14,15 @@ Liga Gimel is a private soccer prediction league. Friends predict match scores b
 - **When done:** run lint, typecheck and tests, then report what passed, what you could not verify, and anything you are unsure about.
 - **Never claim something works without running it.** If you could not run it, say so.
 - If a decision is architectural, suggest writing an ADR in `docs/adr/` (format: context, decision, alternatives, consequences).
+
+## Agents
+
+Project subagents live in `.claude/agents/`. Use them without being asked at these points:
+
+- **`dependency-checker`:** before proposing any new dependency or major version bump. Include its verdict in the proposal.
+- **`rules-reviewer`:** before opening a PR. Report its findings to me; fix only the ones I agree with.
+
+Both are read-only and report back; their findings are input, not decisions. When one misses something or flags noise, improve its instructions in the same PR.
 
 ## Stack
 
