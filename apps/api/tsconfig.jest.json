@@ -1,0 +1,11 @@
+{
+  // Used only by ts-jest. Jest's CommonJS runtime cannot run dynamic import()
+  // (used inside the generated Prisma client) without --experimental-vm-modules,
+  // so tests compile with module CommonJS, which turns import() into require().
+  // Type-checking is done by `pnpm typecheck` with tsconfig.json.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node10"
+  }
+}

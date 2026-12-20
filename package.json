@@ -12,9 +12,13 @@
     "lint": "pnpm build:shared && eslint . --max-warnings 0",
     "typecheck": "pnpm build:shared && tsc -p tsconfig.json && pnpm --recursive typecheck",
     "test": "pnpm build:shared && pnpm --recursive test",
+    "test:unit": "pnpm build:shared && pnpm --recursive test:unit",
     "build": "pnpm --recursive build",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "db:generate": "pnpm --filter @liga-gimel/api db:generate",
+    "db:migrate": "pnpm --filter @liga-gimel/api db:migrate",
+    "db:seed": "pnpm --filter @liga-gimel/api db:seed"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
