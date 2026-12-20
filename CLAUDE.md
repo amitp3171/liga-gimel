@@ -4,7 +4,7 @@ Liga Gimel is a private soccer prediction league. Friends predict match scores b
 
 - Full plan, day-by-day tasks and milestones: `docs/PLAN.md`
 - Architecture decisions: `docs/adr/`
-- Current status: **Day 1**: monorepo, tooling, docker-compose and ADR-001 in place; GitHub setup (branch protection, issue board) pending. Update this line as days complete.
+- Current status: **Day 2** in progress: config module, Prisma schema + first migration + seed, /health, pino request IDs and exception filter done (branch feat/day-2-api-skeleton). Project board (issue #4) still pending. Update this line as days complete.
 
 ## How to work with me
 
@@ -53,18 +53,22 @@ Keep them working and keep this list accurate. Requires Node 22.13+ and pnpm via
 ```
 cp .env.example .env        # once; then adjust if needed
 docker compose up -d        # Postgres + Redis
-pnpm install
+pnpm install                # also generates the Prisma client
+pnpm db:migrate             # prisma migrate dev: apply/create migrations
+pnpm db:seed                # upsert reference data (competitions); safe to rerun
 pnpm dev                    # shared (tsc watch) + api (:3000) + web (:5173) in watch mode
 pnpm lint                   # ESLint, zero warnings allowed
 pnpm typecheck
-pnpm test                   # Vitest (shared, web) + Jest (api)
+pnpm test                   # all tests; API integration tests need docker compose running
+pnpm test:unit              # unit tests only, no Docker needed
 pnpm build
 pnpm format                 # Prettier write; format:check to verify
-pnpm db:migrate             # prisma migrate dev (from Day 2)
-pnpm db:seed                # (from Day 2)
+pnpm db:generate            # regenerate the Prisma client after editing schema.prisma
 ```
 
 `lint`, `typecheck`, `test` and `dev` build `packages/shared` first: the API imports its compiled output (see ADR-001).
+
+API integration tests (`apps/api/test/*.int-spec.ts`) run against a separate `<db>_test` database, created and migrated automatically. The single `.env` lives at the repo root and is shared by docker-compose, the API and the Prisma CLI.
 
 ## Domain rules (non-negotiable)
 
