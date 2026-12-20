@@ -1,0 +1,198 @@
+// Liga Gimel database schema. Postgres is the source of truth.
+// All timestamps are timestamptz and stored in UTC.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Locale {
+  he
+  en
+}
+
+enum LeagueRole {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+enum MatchStatus {
+  SCHEDULED
+  LIVE
+  FINISHED
+  POSTPONED
+  CANCELLED
+}
+
+/// Source of football data. Each provider has its own external IDs.
+enum DataProvider {
+  FOOTBALL_DATA_ORG
+  API_FOOTBALL
+  REPLAY
+}
+
+enum SyncKind {
+  FIXTURES
+  NEAR_KICKOFF
+  MANUAL
+}
+
+enum SyncRunStatus {
+  RUNNING
+  SUCCEEDED
+  FAILED
+}
+
+model User {
+  id           String   @id @default(uuid(7)) @db.Uuid
+  /// Stored lowercased; the auth service normalizes before writing.
+  email        String   @unique
+  displayName  String
+  passwordHash String
+  locale       Locale   @default(he)
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+
+  ownedLeagues League[]       @relation("LeagueOwner")
+  memberships  LeagueMember[]
+  predictions  Prediction[]
+}
+
+model League {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  name       String
+  ownerId    String   @db.Uuid
+  /// Rotated on demand by the owner.
+  inviteCode String   @unique
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+
+  owner        User                @relation("LeagueOwner", fields: [ownerId], references: [id], onDelete: Restrict)
+  members      LeagueMember[]
+  competitions LeagueCompetition[]
+
+  @@index([ownerId])
+}
+
+model LeagueMember {
+  leagueId String     @db.Uuid
+  userId   String     @db.Uuid
+  role     LeagueRole @default(MEMBER)
+  joinedAt DateTime   @default(now()) @db.Timestamptz(3)
+
+  league League @relation(fields: [leagueId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([leagueId, userId])
+  @@index([userId])
+}
+
+/// Which competitions a league plays.
+model LeagueCompetition {
+  leagueId      String @db.Uuid
+  competitionId String @db.Uuid
+
+  league      League      @relation(fields: [leagueId], references: [id], onDelete: Cascade)
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Restrict)
+
+  @@id([leagueId, competitionId])
+  @@index([competitionId])
+}
+
+/// One row per competition; the sync updates `season` when a new season starts.
+model Competition {
+  id         String       @id @default(uuid(7)) @db.Uuid
+  provider   DataProvider
+  externalId String
+  name       String
+  /// Current season label, e.g. "2026/27".
+  season     String
+  createdAt  DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime     @updatedAt @db.Timestamptz(3)
+
+  matches Match[]
+  leagues LeagueCompetition[]
+
+  @@unique([provider, externalId])
+}
+
+model Team {
+  id         String       @id @default(uuid(7)) @db.Uuid
+  provider   DataProvider
+  externalId String
+  name       String
+  shortName  String
+  crestUrl   String?
+  createdAt  DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime     @updatedAt @db.Timestamptz(3)
+
+  homeMatches Match[] @relation("HomeTeam")
+  awayMatches Match[] @relation("AwayTeam")
+
+  @@unique([provider, externalId])
+}
+
+model Match {
+  id            String       @id @default(uuid(7)) @db.Uuid
+  provider      DataProvider
+  externalId    String
+  competitionId String       @db.Uuid
+  homeTeamId    String       @db.Uuid
+  awayTeamId    String       @db.Uuid
+  kickoffAt     DateTime     @db.Timestamptz(3)
+  status        MatchStatus  @default(SCHEDULED)
+  /// Null until the match has a score.
+  homeScore     Int?
+  awayScore     Int?
+  /// Set when settlement last computed points for this match.
+  settledAt     DateTime?    @db.Timestamptz(3)
+  createdAt     DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime     @updatedAt @db.Timestamptz(3)
+
+  competition Competition  @relation(fields: [competitionId], references: [id], onDelete: Restrict)
+  homeTeam    Team         @relation("HomeTeam", fields: [homeTeamId], references: [id], onDelete: Restrict)
+  awayTeam    Team         @relation("AwayTeam", fields: [awayTeamId], references: [id], onDelete: Restrict)
+  predictions Prediction[]
+
+  @@unique([provider, externalId])
+  @@index([competitionId, kickoffAt])
+  @@index([status, kickoffAt])
+  @@index([homeTeamId])
+  @@index([awayTeamId])
+}
+
+model Prediction {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  userId    String   @db.Uuid
+  matchId   String   @db.Uuid
+  homeGoals Int
+  awayGoals Int
+  /// Null until settled; recomputed (never incremented) on every settlement.
+  points    Int?
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  match Match @relation(fields: [matchId], references: [id], onDelete: Restrict)
+
+  @@unique([userId, matchId])
+  @@index([matchId])
+}
+
+/// One row per provider sync, for quota tracking and the ops view.
+model SyncRun {
+  id         String        @id @default(uuid(7)) @db.Uuid
+  provider   DataProvider
+  kind       SyncKind
+  status     SyncRunStatus @default(RUNNING)
+  startedAt  DateTime      @default(now()) @db.Timestamptz(3)
+  finishedAt DateTime?     @db.Timestamptz(3)
+  callsUsed  Int           @default(0)
+  error      String?
+
+  @@index([startedAt])
+}
