@@ -1,14 +1,17 @@
 import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
+import { Logger } from 'nestjs-pino';
 import { AppModule } from './app.module';
-
-// Day 1 placeholder: the port moves to the zod-validated config module on Day 2.
-const PORT = 3000;
+import { APP_CONFIG } from './config/config.module';
+import type { AppConfig } from './config/env.schema';
 
 async function bootstrap(): Promise<void> {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, { bufferLogs: true });
+  app.useLogger(app.get(Logger));
   app.enableShutdownHooks();
-  await app.listen(PORT);
+
+  const config = app.get<AppConfig>(APP_CONFIG);
+  await app.listen(config.API_PORT);
 }
 
 void bootstrap();
