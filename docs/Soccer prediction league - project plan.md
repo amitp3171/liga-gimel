@@ -144,7 +144,7 @@ By day 14 Liga Gimel runs at a public HTTPS address, you and at least 5 friends 
 
 - [x] pnpm monorepo: apps/web, apps/api, packages/shared; TypeScript strict, ESLint, Prettier
 - [x] docker-compose.yml with Postgres and Redis
-- [ ] GitHub repo (public), branch protection on main, issue board with this plan’s tasks (repo, protection and issues done; project board pending, #4)
+- [x] GitHub repo (public), branch protection on main, issue board with this plan’s tasks
 - [x] CLAUDE.md v1 and ADR-001 (monorepo + NestJS)
 
 **Day 2 — API skeleton**
