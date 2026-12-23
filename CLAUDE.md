@@ -4,7 +4,7 @@ Liga Gimel is a private soccer prediction league. Friends predict match scores b
 
 - Full plan, day-by-day tasks and milestones: `docs/PLAN.md`
 - Architecture decisions: `docs/adr/`
-- Current status: **Day 2** done (PR #40); **Day 3** (CI/CD and first deploy) is next. Project board (issue #4) still pending. Update this line as days complete.
+- Current status: **Day 3**: CI done; Docker images, EC2 deploy and billing alarm deferred while we work locally (issues #10–#12). **Day 4** (auth) is next. Project board (issue #4) still pending. Update this line as days complete.
 
 ## How to work with me
 

@@ -39,10 +39,17 @@ export default defineConfig(
     languageOptions: { globals: globals.node },
     rules: {
       '@typescript-eslint/no-extraneous-class': ['error', { allowWithDecorator: true }],
-      // NestJS declares its option bags as classes in its .d.ts files (for example
-      // NestApplicationContextOptions in NestFactory.create), but they are only
-      // types: no runtime class exists and Nest reads them as plain objects. The
-      // rule's concern (a literal missing private state or methods) cannot apply.
+    },
+  },
+
+  // NestJS declares the options of NestFactory.create as a class
+  // (NestApplicationContextOptions) in its .d.ts files, but it is only a type: no
+  // runtime class exists and Nest reads the options as a plain object. The rule's
+  // concern (a literal missing private state or methods) cannot apply. Scoped to
+  // the one file that calls NestFactory.create so the rule still guards the rest.
+  {
+    files: ['apps/api/src/main.ts'],
+    rules: {
       '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
     },
   },
