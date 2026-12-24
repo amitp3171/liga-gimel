@@ -53,6 +53,8 @@ jobs:
     env:
       DATABASE_URL: postgresql://liga:ci_password@localhost:5432/liga_gimel
       REDIS_URL: redis://localhost:6379
+      # Throwaway key for test tokens only; not a real secret.
+      JWT_ACCESS_SECRET: ci-only-access-token-secret-not-used-anywhere-else
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
