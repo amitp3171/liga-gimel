@@ -4,8 +4,10 @@ packages:
 
 # Install scripts pnpm may run (all others are blocked).
 # prisma: version check; @prisma/engines: downloads the migration engine; esbuild: platform binary for tsx.
+# argon2: node-gyp-build picks the bundled prebuilt binary (compiles only if none matches).
 onlyBuiltDependencies:
   - '@prisma/engines'
+  - argon2
   - esbuild
   - prisma
 
