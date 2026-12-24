@@ -1,4 +1,5 @@
 import { Controller, Get, HttpStatus, Res } from '@nestjs/common';
+import { Public } from '../auth/public.decorator';
 import { type HealthReport, HealthService } from './health.service';
 
 /** The part of the HTTP response this controller needs. */
@@ -6,6 +7,8 @@ interface StatusSettable {
   status(code: number): unknown;
 }
 
+/** Public: uptime monitors and the load balancer call it without a token. */
+@Public()
 @Controller('health')
 export class HealthController {
   constructor(private readonly health: HealthService) {}

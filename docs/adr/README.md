@@ -2,9 +2,10 @@
 
 One file per decision, numbered in order: `NNN-short-title.md`. An accepted ADR is not edited to change its decision; write a new ADR that supersedes it.
 
-| ADR                               | Title                                  | Status   |
-| --------------------------------- | -------------------------------------- | -------- |
-| [001](001-monorepo-and-nestjs.md) | pnpm monorepo with a NestJS 11 backend | Accepted |
+| ADR                               | Title                                                        | Status   |
+| --------------------------------- | ------------------------------------------------------------ | -------- |
+| [001](001-monorepo-and-nestjs.md) | pnpm monorepo with a NestJS 11 backend                       | Accepted |
+| [002](002-auth-tokens.md)         | Authentication: short-lived JWTs and rotating refresh tokens | Accepted |
 
 ## Template
 

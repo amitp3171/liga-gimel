@@ -58,9 +58,32 @@ model User {
   locale       Locale   @default(he)
   createdAt    DateTime @default(now()) @db.Timestamptz(3)
 
-  ownedLeagues League[]       @relation("LeagueOwner")
-  memberships  LeagueMember[]
-  predictions  Prediction[]
+  ownedLeagues  League[]       @relation("LeagueOwner")
+  memberships   LeagueMember[]
+  predictions   Prediction[]
+  refreshTokens RefreshToken[]
+}
+
+/// A refresh token (see ADR-002). Each use exchanges it for a new token in the
+/// same family; presenting a used token again revokes the whole family.
+model RefreshToken {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  userId    String    @db.Uuid
+  /// One login session: the first token and every token rotated from it.
+  familyId  String    @db.Uuid
+  /// SHA-256 of the token, hex. The token itself is never stored.
+  tokenHash String    @unique
+  expiresAt DateTime  @db.Timestamptz(3)
+  /// Set when the token is exchanged for a new one.
+  usedAt    DateTime? @db.Timestamptz(3)
+  /// Set on logout, or for the whole family when reuse is detected.
+  revokedAt DateTime? @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
 }
 
 model League {

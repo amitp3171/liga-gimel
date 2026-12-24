@@ -162,9 +162,9 @@ By day 14 Liga Gimel runs at a public HTTPS address, you and at least 5 friends 
 
 **Day 4 — Auth**
 
-- [ ] Register and login, argon2 hashing, JWT access token + rotating refresh cookie, /me
+- [x] Register and login, argon2 hashing, JWT access token + rotating refresh cookie, /me
 - [ ] Auth guard; login and register pages; protected routes in the web app
-- [ ] Unit tests for the auth service
+- [x] Unit tests for the auth service
 
 **Day 5 — Football data**
 
