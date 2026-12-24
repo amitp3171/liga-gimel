@@ -4,7 +4,7 @@ Liga Gimel is a private soccer prediction league. Friends predict match scores b
 
 - Full plan, day-by-day tasks and milestones: `docs/PLAN.md`
 - Architecture decisions: `docs/adr/`
-- Current status: **Day 3**: CI done; Docker images, EC2 deploy and billing alarm deferred while we work locally (issues #10–#12). **Day 4** (auth) is next. Project board: https://github.com/users/amitp3171/projects/2. Update this line as days complete.
+- Current status: **Day 3**: CI done; Docker images, EC2 deploy and billing alarm deferred while we work locally (issues #10–#12). **Day 4**: API auth done (ADR-002); web login/register pages and protected routes next. Project board: https://github.com/users/amitp3171/projects/2. Update this line as days complete.
 
 ## How to work with me
 
